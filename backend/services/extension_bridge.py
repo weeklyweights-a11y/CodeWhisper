@@ -91,8 +91,6 @@ class ExtensionBridge:
             return
         # File change event: inject into session if queue registered
         if self._session_queue and message.get("type") in ("file_changed", "file_created"):
-            path = message.get("path", "")
-            content = message.get("content", "")
             try:
                 # ADK may use send_content or similar; placeholder for when we wire queue
                 pass
